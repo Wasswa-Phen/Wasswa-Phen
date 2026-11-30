@@ -1,0 +1,16 @@
+{
+  "name": "PHENY — Wasswa Stephen",
+  "short_name": "PHENY",
+  "description": "Portfolio of Wasswa Stephen (PHENY) — Creative Technologist working across Graphic Design, Web Design, UI/UX, and Software Engineering in Kampala, Uganda.",
+  "icons": [
+    {
+      "src": "/assets/wasswa-stephen.png",
+      "sizes": "1024x1024",
+      "type": "image/png"
+    }
+  ],
+  "theme_color": "#061b45",
+  "background_color": "#061b45",
+  "display": "standalone",
+  "start_url": "/"
+}

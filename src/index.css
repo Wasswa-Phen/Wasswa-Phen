@@ -1,0 +1,247 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'DM Sans', sans-serif;
+  --font-display: 'Manrope', sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: #061b45;
+    color: #071d49;
+    font-family: 'DM Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  a,
+  button,
+  input,
+  select,
+  textarea {
+    outline-offset: 4px;
+  }
+
+  :focus-visible {
+    outline: 2px solid #4f7eff;
+    outline-offset: 4px;
+  }
+
+  ::selection {
+    background: #4f7eff;
+    color: white;
+  }
+}
+
+@layer components {
+  .hero-grid {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    background-size: 96px 96px;
+    mask-image: linear-gradient(to bottom, black, transparent 85%);
+  }
+
+  .architectural-grid-light {
+    background-image:
+      linear-gradient(rgba(7, 29, 73, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(7, 29, 73, 0.045) 1px, transparent 1px);
+    background-size: 96px 96px;
+  }
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .eyebrow::before {
+    width: 2rem;
+    height: 1px;
+    background: currentColor;
+    content: '';
+    opacity: 0.45;
+    flex-shrink: 0;
+  }
+
+  .button-primary,
+  .button-ghost,
+  .button-dark {
+    display: inline-flex;
+    min-height: 3.1rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 0 1.35rem;
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    transition: 200ms ease;
+    cursor: pointer;
+  }
+
+  .button-primary {
+    background: #4f7eff;
+    color: white;
+  }
+
+  .button-primary:hover:not(:disabled) {
+    background: white;
+    color: #061b45;
+  }
+
+  .button-ghost {
+    border: 1px solid rgb(255 255 255 / 25%);
+    color: white;
+  }
+
+  .button-ghost:hover:not(:disabled) {
+    border-color: white;
+    background: white;
+    color: #061b45;
+  }
+
+  .button-dark {
+    background: #061b45;
+    color: white;
+    border: 1px solid #061b45;
+  }
+
+  .button-dark:hover:not(:disabled) {
+    background: #2f5dcc;
+    border-color: #2f5dcc;
+  }
+
+  .button-outline-dark {
+    display: inline-flex;
+    min-height: 3.1rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 0 1.35rem;
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    border: 1px solid rgb(7 29 73 / 28%);
+    color: #071d49;
+    transition: 200ms ease;
+    cursor: pointer;
+  }
+
+  .button-outline-dark:hover {
+    background: #071d49;
+    border-color: #071d49;
+    color: white;
+  }
+
+  .nav-link {
+    position: relative;
+    transition: color 180ms ease;
+  }
+
+  .nav-link::after {
+    position: absolute;
+    right: 0;
+    bottom: -0.35rem;
+    left: 0;
+    height: 1px;
+    background: currentColor;
+    content: '';
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 200ms ease;
+  }
+
+  .nav-link:hover::after,
+  .nav-link.is-active::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    border-bottom: 1px solid rgb(7 29 73 / 35%);
+    padding-bottom: 0.45rem;
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    transition: 180ms ease;
+  }
+
+  .text-link:hover {
+    color: #2f5dcc;
+    border-color: #2f5dcc;
+  }
+
+  .service-card,
+  .service-arrow {
+    transition: 220ms ease;
+  }
+
+  .service-card:hover {
+    background: rgb(255 255 255 / 35%);
+  }
+
+  .service-card:hover .service-arrow {
+    background: #071d49;
+    border-color: #071d49;
+    color: white;
+    transform: rotate(45deg);
+  }
+
+  .school-card {
+    transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .project-visual:hover .school-card {
+    transform: rotate(0deg) scale(1.03);
+  }
+
+  .field-input {
+    width: 100%;
+    border: 1px solid rgb(7 29 73 / 22%);
+    background: #f8f7f3;
+    padding: 0.9rem 1rem;
+    font-size: 0.9375rem;
+    color: #071d49;
+    transition: border-color 180ms ease, background-color 180ms ease;
+  }
+
+  .field-input::placeholder {
+    color: rgb(7 29 73 / 40%);
+  }
+
+  .field-input:focus {
+    border-color: #2f5dcc;
+    background: #ffffff;
+    outline: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,313 @@
+import { type FormEvent, useEffect, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
+import { ContactChannels } from '@/components/ContactChannels'
+import { FormStatusNotice, HoneypotField } from '@/components/FormStatusNotice'
+import { Arrow, CheckIcon } from '@/components/Icons'
+import { PageShell } from '@/components/Layout'
+import { PageHeader } from '@/components/PageHeader'
+import { PROJECT_BRIEF_OPTIONS } from '@/data/portfolio'
+import { type SubmissionStatus, submitPortfolioForm } from '@/lib/formSubmission'
+
+const EXPECTATIONS = [
+  'Fast response within 24 business hours',
+  'Tailored visual communication & engineering',
+  'Direct collaboration without agency overhead',
+]
+
+export function StartProjectPage() {
+  const [searchParams] = useSearchParams()
+  const initialService = searchParams.get('service') ?? ''
+
+  const [name, setName] = useState('')
+  const [email, setEmail] = useState('')
+  const [phone, setPhone] = useState('')
+  const [service, setService] = useState(() =>
+    PROJECT_BRIEF_OPTIONS.services.includes(initialService as (typeof PROJECT_BRIEF_OPTIONS.services)[number])
+      ? initialService
+      : '',
+  )
+  const [budget, setBudget] = useState('')
+  const [timeline, setTimeline] = useState('')
+  const [details, setDetails] = useState('')
+  const [botcheck, setBotcheck] = useState('')
+  const [submitting, setSubmitting] = useState(false)
+  const [status, setStatus] = useState<SubmissionStatus>({ tone: 'idle', message: '' })
+
+  useEffect(() => {
+    const paramService = searchParams.get('service') ?? ''
+    if (
+      paramService &&
+      PROJECT_BRIEF_OPTIONS.services.includes(paramService as (typeof PROJECT_BRIEF_OPTIONS.services)[number])
+    ) {
+      setService(paramService)
+    }
+  }, [searchParams])
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (submitting) return
+
+    if (!phone.trim() || !service || !budget || !timeline) {
+      setStatus({
+        tone: 'error',
+        message: 'Please complete your phone number, service discipline, budget, and expected timeline.',
+      })
+      return
+    }
+
+    setSubmitting(true)
+    setStatus({ tone: 'info', message: 'Sending your project brief directly to Stephen...' })
+
+    const result = await submitPortfolioForm({
+      type: 'project',
+      name,
+      email,
+      phone,
+      service,
+      budget,
+      timeline,
+      message: details,
+      botcheck,
+    })
+
+    setStatus(result)
+    if (result.tone === 'success') {
+      setName('')
+      setEmail('')
+      setPhone('')
+      setService('')
+      setBudget('')
+      setTimeline('')
+      setDetails('')
+      setBotcheck('')
+    }
+    setSubmitting(false)
+  }
+
+  return (
+    <PageShell>
+      <PageHeader
+        eyebrow="Project Brief"
+        title="Start a project with"
+        accent="intention."
+        intro="Share your goals, scope, timeline, and budget in UGX. I will review your brief and respond with a clear proposed direction or direct consultation."
+        actionLabel="General contact page"
+        actionTo="/contact"
+      />
+
+      <section className="mx-auto max-w-[1440px] px-5 py-20 md:px-10 md:py-28 lg:px-16">
+        <div className="grid gap-14 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <p className="eyebrow">Working Together</p>
+            <h2 className="font-display mt-5 text-3xl font-semibold tracking-[-0.04em] md:text-4xl">
+              Clear process from brief to launch.
+            </h2>
+
+            <ul className="mt-8 space-y-4 border-t border-[#071d49]/20 pt-6">
+              {EXPECTATIONS.map((item) => (
+                <li key={item} className="flex items-start gap-3 text-sm font-medium text-[#26395d]">
+                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center bg-[#061b45] text-[#8da9fa]">
+                    <CheckIcon />
+                  </span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-12">
+              <ContactChannels />
+            </div>
+          </div>
+
+          <div className="lg:col-span-7">
+            <div className="border border-[#071d49]/15 bg-white p-7 md:p-12">
+              <div className="border-b border-[#071d49]/15 pb-6">
+                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#2f5dcc]">
+                  Scoped Intake
+                </p>
+                <h3 className="font-display mt-1 text-2xl font-semibold tracking-[-0.03em]">
+                  Project Brief Details
+                </h3>
+              </div>
+
+              <form onSubmit={handleSubmit} className="mt-8" noValidate>
+                <HoneypotField value={botcheck} onChange={setBotcheck} />
+
+                <div className="mb-6 grid gap-6 sm:grid-cols-2">
+                  <div>
+                    <label
+                      htmlFor="project-name"
+                      className="mb-2 block text-[11px] font-bold uppercase tracking-[0.16em] text-[#071d49]"
+                    >
+                      Your name *
+                    </label>
+                    <input
+                      id="project-name"
+                      name="name"
+                      type="text"
+                      required
+                      maxLength={100}
+                      autoComplete="name"
+                      placeholder="e.g. Sarah Namukasa"
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      className="field-input"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      htmlFor="project-email"
+                      className="mb-2 block text-[11px] font-bold uppercase tracking-[0.16em] text-[#071d49]"
+                    >
+                      Your email *
+                    </label>
+                    <input
+                      id="project-email"
+                      name="email"
+                      type="email"
+                      required
+                      maxLength={254}
+                      autoComplete="email"
+                      placeholder="you@domain.com"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      className="field-input"
+                    />
+                  </div>
+                </div>
+
+                <div className="mb-6 grid gap-6 sm:grid-cols-2">
+                  <div>
+                    <label
+                      htmlFor="project-phone"
+                      className="mb-2 block text-[11px] font-bold uppercase tracking-[0.16em] text-[#071d49]"
+                    >
+                      Phone / WhatsApp *
+                    </label>
+                    <input
+                      id="project-phone"
+                      name="phone"
+                      type="tel"
+                      required
+                      maxLength={50}
+                      autoComplete="tel"
+                      placeholder="+256 7XX XXXXXX"
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      className="field-input"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      htmlFor="project-service"
+                      className="mb-2 block text-[11px] font-bold uppercase tracking-[0.16em] text-[#071d49]"
+                    >
+                      Service Needed *
+                    </label>
+                    <select
+                      id="project-service"
+                      name="service"
+                      required
+                      value={service}
+                      onChange={(e) => setService(e.target.value)}
+                      className="field-input"
+                    >
+                      <option value="" disabled>
+                        Select a discipline
+                      </option>
+                      {PROJECT_BRIEF_OPTIONS.services.map((option) => (
+                        <option key={option} value={option}>
+                          {option}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                <div className="mb-6 grid gap-6 sm:grid-cols-2">
+                  <div>
+                    <label
+                      htmlFor="project-budget"
+                      className="mb-2 block text-[11px] font-bold uppercase tracking-[0.16em] text-[#071d49]"
+                    >
+                      Budget (in UGX) *
+                    </label>
+                    <select
+                      id="project-budget"
+                      name="budget"
+                      required
+                      value={budget}
+                      onChange={(e) => setBudget(e.target.value)}
+                      className="field-input"
+                    >
+                      <option value="" disabled>
+                        Estimated budget
+                      </option>
+                      {PROJECT_BRIEF_OPTIONS.budgets.map((option) => (
+                        <option key={option.value} value={option.value}>
+                          {option.label}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div>
+                    <label
+                      htmlFor="project-timeline"
+                      className="mb-2 block text-[11px] font-bold uppercase tracking-[0.16em] text-[#071d49]"
+                    >
+                      Expected Timeline *
+                    </label>
+                    <select
+                      id="project-timeline"
+                      name="timeline"
+                      required
+                      value={timeline}
+                      onChange={(e) => setTimeline(e.target.value)}
+                      className="field-input"
+                    >
+                      <option value="" disabled>
+                        Target timeframe
+                      </option>
+                      {PROJECT_BRIEF_OPTIONS.timelines.map((option) => (
+                        <option key={option} value={option}>
+                          {option}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                <div className="mb-8">
+                  <label
+                    htmlFor="project-details"
+                    className="mb-2 block text-[11px] font-bold uppercase tracking-[0.16em] text-[#071d49]"
+                  >
+                    Project Details &amp; Scope *
+                  </label>
+                  <textarea
+                    id="project-details"
+                    name="details"
+                    rows={5}
+                    required
+                    maxLength={2000}
+                    placeholder="Tell me about your project, target audience, primary objectives, key features needed, and any reference inspirations..."
+                    value={details}
+                    onChange={(e) => setDetails(e.target.value)}
+                    className="field-input resize-y"
+                  />
+                </div>
+
+                <button type="submit" disabled={submitting} className="button-dark w-full justify-between">
+                  <span>{submitting ? 'Submitting project brief...' : 'Submit Project Brief'}</span>
+                  <Arrow />
+                </button>
+
+                <FormStatusNotice status={status} />
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </PageShell>
+  )
+}
