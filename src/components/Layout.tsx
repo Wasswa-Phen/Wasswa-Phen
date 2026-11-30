@@ -61,73 +61,77 @@ export function SiteHeader({ overlayHero = false }: { overlayHero?: boolean }) {
     }
   }, [menuOpen])
 
+  const navMeta: Record<string, string> = {
+    '/': 'Overview & Intro',
+    '/about': 'Bio & Philosophy',
+    '/services': '9 Disciplines',
+    '/work': 'Case Study & Feedback',
+    '/contact': 'Direct Channels',
+  }
+
   return (
-    <header
-      className={
-        overlayHero
-          ? 'relative z-30 text-white'
-          : 'sticky top-0 z-30 border-b border-white/10 bg-[#061b45]/95 text-white backdrop-blur-md'
-      }
-      aria-label="Primary navigation"
-    >
-      <div className="mx-auto flex max-w-[1440px] items-center justify-between px-5 py-6 md:px-10 lg:px-16">
-        <Link
-          to="/"
-          className="font-display text-xl font-bold tracking-[-0.05em] text-white"
-          aria-label="PHENY home"
-        >
-          {SITE.brand}
-          <span className="text-[#4f7eff]">.</span>
-        </Link>
+    <>
+      <header
+        className={
+          overlayHero
+            ? 'relative z-30 text-white'
+            : 'sticky top-0 z-30 border-b border-white/10 bg-[#061b45]/95 text-white backdrop-blur-md'
+        }
+        aria-label="Primary navigation"
+      >
+        <div className="mx-auto flex max-w-[1440px] items-center justify-between px-5 py-6 md:px-10 lg:px-16">
+          <Link
+            to="/"
+            className="font-display text-xl font-bold tracking-[-0.05em] text-white"
+            aria-label="PHENY home"
+          >
+            {SITE.brand}
+            <span className="text-[#4f7eff]">.</span>
+          </Link>
 
-        <nav className="hidden items-center gap-9 text-[11px] font-semibold uppercase tracking-[0.18em] md:flex">
-          {PRIMARY_NAV.map((item) => (
-            <NavLink
-              key={item.path}
-              to={item.path}
-              end={item.path === '/'}
-              className={({ isActive }) =>
-                `nav-link ${isActive ? 'is-active text-white' : 'text-white/75 hover:text-white'}`
-              }
-            >
-              {item.label}
-            </NavLink>
-          ))}
-        </nav>
+          <nav className="hidden items-center gap-9 text-[11px] font-semibold uppercase tracking-[0.18em] md:flex">
+            {PRIMARY_NAV.map((item) => (
+              <NavLink
+                key={item.path}
+                to={item.path}
+                end={item.path === '/'}
+                className={({ isActive }) =>
+                  `nav-link ${isActive ? 'is-active text-white' : 'text-white/75 hover:text-white'}`
+                }
+              >
+                {item.label}
+              </NavLink>
+            ))}
+          </nav>
 
-        <NavLink
-          to="/start-project"
-          className={({ isActive }) =>
-            `hidden items-center gap-3 border px-5 py-3 text-[10px] font-bold uppercase tracking-[0.18em] transition md:flex ${
-              isActive
-                ? 'border-[#4f7eff] bg-[#4f7eff] text-white'
-                : 'border-white/30 text-white hover:bg-white hover:text-[#061b45]'
-            }`
-          }
-        >
-          Start a project <Arrow diagonal />
-        </NavLink>
+          <NavLink
+            to="/start-project"
+            className={({ isActive }) =>
+              `hidden items-center gap-3 border px-5 py-3 text-[10px] font-bold uppercase tracking-[0.18em] transition md:flex ${
+                isActive
+                  ? 'border-[#4f7eff] bg-[#4f7eff] text-white'
+                  : 'border-white/30 text-white hover:bg-white hover:text-[#061b45]'
+              }`
+            }
+          >
+            Start a project <Arrow diagonal />
+          </NavLink>
 
-        <button
-          type="button"
-          className="flex h-10 w-10 items-center justify-center border border-white/25 text-white md:hidden"
-          onClick={() => setMenuOpen((prev) => !prev)}
-          aria-expanded={menuOpen}
-          aria-controls="mobile-nav-drawer"
-          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-        >
-          {menuOpen ? (
-            <span aria-hidden="true" className="text-lg leading-none">
-              ✕
-            </span>
-          ) : (
+          <button
+            type="button"
+            className="flex h-10 w-10 items-center justify-center border border-white/25 text-white md:hidden"
+            onClick={() => setMenuOpen((prev) => !prev)}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-nav-drawer"
+            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          >
             <span className="flex w-4 flex-col gap-1.5" aria-hidden="true">
               <span className="h-px w-full bg-white" />
               <span className="h-px w-full bg-white" />
             </span>
-          )}
-        </button>
-      </div>
+          </button>
+        </div>
+      </header>
 
       {menuOpen && (
         <div
@@ -135,30 +139,90 @@ export function SiteHeader({ overlayHero = false }: { overlayHero?: boolean }) {
           role="dialog"
           aria-modal="true"
           aria-label="Mobile navigation"
-          className="fixed inset-x-5 top-20 z-50 flex max-h-[calc(100dvh-6.5rem)] flex-col overflow-y-auto border border-white/15 bg-[#0a2354] p-6 text-white shadow-2xl md:hidden"
+          className="fixed inset-0 z-50 flex h-[100dvh] flex-col bg-[#061b45] text-white md:hidden"
         >
-          <nav className="flex flex-col text-sm uppercase tracking-[0.16em]" aria-label="Mobile links">
-            {PRIMARY_NAV.map((item, idx) => (
-              <NavLink
-                key={item.path}
-                to={item.path}
-                end={item.path === '/'}
-                onClick={() => setMenuOpen(false)}
-                className={({ isActive }) =>
-                  `flex items-center justify-between border-b border-white/10 py-4 transition ${
-                    isActive ? 'text-[#8da9fa]' : 'text-white/90 hover:text-white'
-                  }`
-                }
-              >
-                <span>{item.label}</span>
-                <span className="text-[10px] font-bold tracking-[0.2em] text-white/40">
-                  0{idx + 1}
-                </span>
-              </NavLink>
-            ))}
-          </nav>
+          <div className="hero-grid pointer-events-none absolute inset-0 opacity-20" aria-hidden="true" />
 
-          <div className="mt-6 flex flex-col gap-3">
+          {/* 1. Top Bar: Brand Identity, Live Status & Close */}
+          <div className="relative z-10 flex shrink-0 items-center justify-between border-b border-white/10 px-5 py-5">
+            <div className="flex items-center gap-4">
+              <Link
+                to="/"
+                onClick={() => setMenuOpen(false)}
+                className="font-display text-xl font-bold tracking-[-0.05em] text-white"
+                aria-label="PHENY home"
+              >
+                {SITE.brand}
+                <span className="text-[#4f7eff]">.</span>
+              </Link>
+              <span className="inline-flex items-center gap-1.5 border border-white/15 bg-white/5 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.16em] text-white/75">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#6eff9f]" aria-hidden="true" />
+                Available
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setMenuOpen(false)}
+              className="flex h-10 w-10 items-center justify-center border border-white/25 text-white transition hover:border-white hover:bg-white hover:text-[#061b45]"
+              aria-label="Close navigation menu"
+            >
+              <span aria-hidden="true" className="text-lg leading-none">
+                ✕
+              </span>
+            </button>
+          </div>
+
+          {/* 2. Middle Zone: Primary Multi-Page Navigation */}
+          <div className="relative z-10 flex-1 overflow-y-auto px-5 py-6">
+            <p className="eyebrow text-[#8da9fa]">Menu</p>
+            <nav className="mt-4 flex flex-col border-t border-white/10" aria-label="Mobile links">
+              {PRIMARY_NAV.map((item, idx) => (
+                <NavLink
+                  key={item.path}
+                  to={item.path}
+                  end={item.path === '/'}
+                  onClick={() => setMenuOpen(false)}
+                  className={({ isActive }) =>
+                    `group flex items-center justify-between border-b border-white/10 py-3.5 transition ${
+                      isActive
+                        ? 'border-l-2 border-l-[#4f7eff] bg-white/[0.04] pl-3 text-white'
+                        : 'text-white/85 hover:text-white'
+                    }`
+                  }
+                >
+                  {({ isActive }) => (
+                    <>
+                      <div className="flex items-baseline gap-4">
+                        <span
+                          className={`text-[10px] font-bold tracking-[0.2em] ${
+                            isActive ? 'text-[#4f7eff]' : 'text-white/40'
+                          }`}
+                        >
+                          0{idx + 1}
+                        </span>
+                        <div>
+                          <span className="font-display block text-xl font-semibold tracking-[-0.03em]">
+                            {item.label}
+                          </span>
+                          <span className="block text-[10px] uppercase tracking-[0.16em] text-white/45">
+                            {navMeta[item.path]}
+                          </span>
+                        </div>
+                      </div>
+                      <Arrow
+                        className={`h-4 w-4 transition ${
+                          isActive ? 'text-[#4f7eff]' : 'text-white/35 group-hover:translate-x-0.5 group-hover:text-white'
+                        }`}
+                      />
+                    </>
+                  )}
+                </NavLink>
+              ))}
+            </nav>
+          </div>
+
+          {/* 3. Bottom Zone: Primary Action, Direct Channels & Social Icons */}
+          <div className="relative z-10 shrink-0 border-t border-white/15 bg-[#041535] px-5 pb-6 pt-5">
             <Link
               to="/start-project"
               onClick={() => setMenuOpen(false)}
@@ -168,45 +232,57 @@ export function SiteHeader({ overlayHero = false }: { overlayHero?: boolean }) {
               <Arrow diagonal />
             </Link>
 
-            <div className="grid grid-cols-2 gap-2 pt-2 text-[10px] font-bold uppercase tracking-[0.16em]">
+            <div className="mt-3 grid grid-cols-3 gap-2 text-[10px] font-bold uppercase tracking-[0.14em]">
               <a
                 href={SITE.contact.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 border border-white/15 py-3 text-white/85 transition hover:border-white/40 hover:text-white"
+                className="flex items-center justify-center gap-1.5 border border-white/15 py-2.5 text-white/85 transition hover:border-white/40 hover:text-white"
               >
-                <SocialIcon name="whatsapp" className="h-3.5 w-3.5" />
+                <SocialIcon name="whatsapp" className="h-3.5 w-3.5 text-[#8da9fa]" />
                 <span>WhatsApp</span>
               </a>
               <a
-                href={`mailto:${SITE.contact.email}`}
-                className="flex items-center justify-center gap-2 border border-white/15 py-3 text-white/85 transition hover:border-white/40 hover:text-white"
+                href={SITE.contact.mtnHref}
+                className="flex items-center justify-center gap-1.5 border border-white/15 py-2.5 text-white/85 transition hover:border-white/40 hover:text-white"
               >
-                <SocialIcon name="email" className="h-3.5 w-3.5" />
+                <SocialIcon name="phone" className="h-3.5 w-3.5 text-[#8da9fa]" />
+                <span>Call</span>
+              </a>
+              <a
+                href={`mailto:${SITE.contact.email}`}
+                className="flex items-center justify-center gap-1.5 border border-white/15 py-2.5 text-white/85 transition hover:border-white/40 hover:text-white"
+              >
+                <SocialIcon name="email" className="h-3.5 w-3.5 text-[#8da9fa]" />
                 <span>Email</span>
               </a>
             </div>
 
-            <div className="flex items-center justify-center gap-3 pt-2">
-              {SITE.contact.socials
-                .filter((s) => s.id !== 'email' && s.id !== 'whatsapp')
-                .map((social) => (
-                  <a
-                    key={social.id}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={social.label}
-                    className="flex h-9 w-9 items-center justify-center border border-white/15 text-white/75 transition hover:border-[#4f7eff] hover:text-white"
-                  >
-                    <SocialIcon name={social.id} className="h-4 w-4" />
-                  </a>
-                ))}
+            <div className="mt-3 flex items-center justify-between border-t border-white/10 pt-3">
+              <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-white/40">
+                {SITE.locationShort}
+              </span>
+              <div className="flex items-center gap-2" aria-label="Social links">
+                {SITE.contact.socials
+                  .filter((s) => s.id !== 'email' && s.id !== 'whatsapp')
+                  .map((social) => (
+                    <a
+                      key={social.id}
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={social.label}
+                      className="flex h-8 w-8 items-center justify-center border border-white/15 text-white/75 transition hover:border-[#4f7eff] hover:text-white"
+                    >
+                      <SocialIcon name={social.id} className="h-3.5 w-3.5" />
+                    </a>
+                  ))}
+              </div>
             </div>
           </div>
         </div>
       )}
-    </header>
+    </>
   )
 }
 
