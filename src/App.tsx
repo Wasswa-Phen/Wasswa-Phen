@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
-import { ROUTES } from '@/data/portfolio'
+import { ROUTES, SITE } from '@/data/portfolio'
 import { AboutPage } from '@/pages/AboutPage'
 import { ContactPage } from '@/pages/ContactPage'
 import { HomePage } from '@/pages/HomePage'
@@ -14,11 +14,17 @@ function RouteSynchronizer() {
 
   useEffect(() => {
     const matchedRoute = ROUTES.find((route) => route.path === pathname)
-    document.title = matchedRoute?.title ?? 'Page Not Found | PHENY — Wasswa Stephen'
+    const nextTitle = matchedRoute?.title ?? 'Page Not Found | PHENY — Wasswa Stephen'
+    document.title = nextTitle
 
     const metaDescription = document.querySelector('meta[name="description"]')
     if (metaDescription && matchedRoute) {
       metaDescription.setAttribute('content', matchedRoute.description)
+    }
+
+    const ogUrl = document.querySelector('meta[property="og:url"]')
+    if (ogUrl) {
+      ogUrl.setAttribute('content', `${SITE.siteUrl}${matchedRoute ? matchedRoute.path : pathname}`)
     }
 
     if (hash) {

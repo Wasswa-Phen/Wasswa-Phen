@@ -29,6 +29,7 @@ export interface RouteMeta {
 
 export const SITE = {
   brand: 'PHENY',
+  siteUrl: 'https://www.wasswastephen.online',
   ownerName: 'Wasswa Stephen',
   fullName: 'Wasswa Makubuya Stephen',
   role: 'Creative Technologist',
@@ -106,12 +107,12 @@ export const SITE = {
     mtnDisplay: '+256 763 260974',
     mtnHref: 'tel:+256763260974',
     socials: [
-      { label: 'LinkedIn', href: 'https://linkedin.com/in/stephen-wasswa', external: true },
-      { label: 'GitHub', href: 'https://github.com/Wasswa-Phen', external: true },
-      { label: 'Instagram', href: 'https://instagram.com/wasswa_phen', external: true },
-      { label: 'Facebook', href: 'https://facebook.com/WasswaPhenDaniel', external: true },
-      { label: 'Email', href: 'mailto:wasswastephen24@gmail.com', external: false },
-      { label: 'WhatsApp', href: 'https://wa.me/256701951404', external: true },
+      { id: 'linkedin' as const, label: 'LinkedIn', href: 'https://linkedin.com/in/stephen-wasswa', external: true },
+      { id: 'github' as const, label: 'GitHub', href: 'https://github.com/Wasswa-Phen', external: true },
+      { id: 'instagram' as const, label: 'Instagram', href: 'https://instagram.com/wasswa_phen', external: true },
+      { id: 'facebook' as const, label: 'Facebook', href: 'https://facebook.com/WasswaPhenDaniel', external: true },
+      { id: 'email' as const, label: 'Email', href: 'mailto:wasswastephen24@gmail.com', external: false },
+      { id: 'whatsapp' as const, label: 'WhatsApp', href: 'https://wa.me/256701951404', external: true },
     ],
   },
   googleAppsScriptUrl:

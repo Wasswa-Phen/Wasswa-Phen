@@ -4,39 +4,47 @@ import tailwindcss from '@tailwindcss/vite'
 import fs from 'node:fs'
 import path from 'node:path'
 
+const SITE_URL = 'https://www.wasswastephen.online'
+
 const ROUTE_SHELLS = [
   {
     fileName: 'about.html',
+    url: `${SITE_URL}/about`,
     title: 'About Wasswa Stephen (PHENY) — Creative Technologist & Designer',
     description:
       'Learn about Wasswa Stephen (PHENY) — Software Engineering student at Victoria University Kampala combining graphic design, web design, UI/UX, and purposeful problem-solving.',
   },
   {
     fileName: 'services.html',
+    url: `${SITE_URL}/services`,
     title: 'Services — Graphic Design, Web & UI/UX | PHENY',
     description:
       'Explore 9 visual and digital design services by Wasswa Stephen (PHENY) in Kampala, Uganda: graphic design, brand identity, web design, UI/UX, and presentation design.',
   },
   {
     fileName: 'work.html',
+    url: `${SITE_URL}/work`,
     title: 'Selected Work & Testimonials | PHENY — Wasswa Stephen',
     description:
       'Explore selected digital work by Wasswa Stephen (PHENY), featuring the client-hosted website for T&T Junior School and client feedback space.',
   },
   {
     fileName: 'contact.html',
+    url: `${SITE_URL}/contact`,
     title: "Contact PHENY — Wasswa Stephen | Let's Create Together",
     description:
       'Get in touch with Wasswa Stephen (PHENY) via WhatsApp, MTN phone, email, or the direct inquiry form for design and technology collaborations.',
   },
   {
     fileName: 'start-project.html',
+    url: `${SITE_URL}/start-project`,
     title: 'Start a Project — Project Brief & Inquiries | PHENY',
     description:
       'Submit a structured project brief to Wasswa Stephen (PHENY) with your service requirements, timeline, and estimated budget in UGX.',
   },
   {
     fileName: '404.html',
+    url: `${SITE_URL}/`,
     title: 'Page Not Found | PHENY — Wasswa Stephen',
     description:
       'Portfolio of Wasswa Stephen (PHENY) — Creative Technologist working across Graphic Design, Web Design, UI/UX, and Software Engineering in Kampala, Uganda.',
@@ -69,12 +77,17 @@ function multiPageHtmlShells(): Plugin {
         const safeTitle = escapeHtmlText(route.title)
         const safeTitleAttr = escapeHtmlAttr(route.title)
         const safeDescAttr = escapeHtmlAttr(route.description)
+        const safeUrlAttr = escapeHtmlAttr(route.url)
 
         const routeHtml = baseHtml
           .replace(/<title>[\s\S]*?<\/title>/, `<title>${safeTitle}</title>`)
           .replace(
             /(<meta\s+name="description"\s+content=")[^"]*(")/,
             `$1${safeDescAttr}$2`,
+          )
+          .replace(
+            /(<meta\s+property="og:url"\s+content=")[^"]*(")/,
+            `$1${safeUrlAttr}$2`,
           )
           .replace(
             /(<meta\s+property="og:title"\s+content=")[^"]*(")/,

@@ -1,21 +1,30 @@
-import { Arrow } from '@/components/Icons'
+import { Arrow, SocialIcon, type SocialIconName } from '@/components/Icons'
 import { SITE } from '@/data/portfolio'
 
 export function ContactChannels() {
-  const channels = [
+  const channels: {
+    icon: SocialIconName
+    label: string
+    value: string
+    href: string
+    external: boolean
+  }[] = [
     {
+      icon: 'whatsapp',
       label: 'WhatsApp / Airtel',
       value: SITE.contact.whatsappDisplay,
       href: SITE.contact.whatsappHref,
       external: true,
     },
     {
+      icon: 'phone',
       label: 'MTN Phone',
       value: SITE.contact.mtnDisplay,
       href: SITE.contact.mtnHref,
       external: false,
     },
     {
+      icon: 'email',
       label: 'Email',
       value: SITE.contact.email,
       href: `mailto:${SITE.contact.email}`,
@@ -34,13 +43,18 @@ export function ContactChannels() {
             rel={channel.external ? 'noopener noreferrer' : undefined}
             className="group flex items-center justify-between gap-4 border-b border-[#071d49]/20 py-5 transition hover:border-[#2f5dcc]"
           >
-            <div>
-              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#2f5dcc]">
-                {channel.label}
-              </p>
-              <p className="font-display mt-1.5 break-all text-lg font-semibold tracking-[-0.02em] text-[#071d49] transition group-hover:text-[#2f5dcc]">
-                {channel.value}
-              </p>
+            <div className="flex items-center gap-4">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-[#071d49]/15 bg-white text-[#2f5dcc] transition group-hover:border-[#071d49] group-hover:bg-[#071d49] group-hover:text-white">
+                <SocialIcon name={channel.icon} className="h-4 w-4" />
+              </span>
+              <div>
+                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#2f5dcc]">
+                  {channel.label}
+                </p>
+                <p className="font-display mt-1 break-all text-lg font-semibold tracking-[-0.02em] text-[#071d49] transition group-hover:text-[#2f5dcc]">
+                  {channel.value}
+                </p>
+              </div>
             </div>
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#071d49]/20 text-[#071d49] transition group-hover:rotate-45 group-hover:border-[#071d49] group-hover:bg-[#071d49] group-hover:text-white">
               <Arrow diagonal />
@@ -51,20 +65,21 @@ export function ContactChannels() {
 
       <div className="mt-10">
         <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#4b5e83]">
-          Social Profiles
+          GitHub &amp; Social Profiles
         </p>
         <div className="mt-4 flex flex-wrap gap-2">
           {SITE.contact.socials
-            .filter((s) => s.label !== 'Email')
+            .filter((s) => s.id !== 'email')
             .map((social) => (
               <a
-                key={social.label}
+                key={social.id}
                 href={social.href}
                 target={social.external ? '_blank' : undefined}
                 rel={social.external ? 'noopener noreferrer' : undefined}
-                className="border border-[#071d49]/20 bg-white px-4 py-2.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[#071d49] transition hover:border-[#071d49] hover:bg-[#071d49] hover:text-white"
+                className="inline-flex items-center gap-2 border border-[#071d49]/20 bg-white px-4 py-2.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[#071d49] transition hover:border-[#071d49] hover:bg-[#071d49] hover:text-white"
               >
-                {social.label}
+                <SocialIcon name={social.id} className="h-3.5 w-3.5" />
+                <span>{social.label}</span>
               </a>
             ))}
         </div>

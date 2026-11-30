@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Arrow } from '@/components/Icons'
+import { Arrow, SocialIcon } from '@/components/Icons'
 import { PageShell, SiteHeader } from '@/components/Layout'
 import { ProjectCtaBanner } from '@/components/ProjectCtaBanner'
 import { SelectedWorkCard } from '@/components/SelectedWorkCard'
@@ -70,12 +70,32 @@ export function HomePage() {
             </div>
           </div>
 
-          <div className="mt-12 flex items-end justify-between border-t border-white/15 pt-5 text-[9px] font-semibold uppercase tracking-[0.18em] text-white/45 md:col-span-12">
+          <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-5 text-[9px] font-semibold uppercase tracking-[0.18em] text-white/45 md:col-span-12">
             <span>Focus — Craft &amp; Systems</span>
             <a href="#about-preview" className="flex items-center gap-3 transition hover:text-white">
               Scroll to explore <span className="text-[#4f7eff]">↓</span>
             </a>
-            <span className="hidden md:block">Location — {SITE.locationShort}</span>
+            <div className="flex items-center gap-4">
+              <div className="flex items-center gap-3" aria-label="Social links">
+                {SITE.contact.socials
+                  .filter((s) => s.id !== 'email')
+                  .map((social) => (
+                    <a
+                      key={social.id}
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={social.label}
+                      title={social.label}
+                      className="text-white/55 transition hover:text-[#4f7eff]"
+                    >
+                      <SocialIcon name={social.id} className="h-3.5 w-3.5" />
+                    </a>
+                  ))}
+              </div>
+              <span className="hidden text-white/20 md:inline">|</span>
+              <span className="hidden md:block">Location — {SITE.locationShort}</span>
+            </div>
           </div>
         </div>
       </section>

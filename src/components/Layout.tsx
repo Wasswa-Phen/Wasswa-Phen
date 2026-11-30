@@ -1,6 +1,6 @@
 import { type ReactNode, useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { Arrow } from '@/components/Icons'
+import { Arrow, SocialIcon } from '@/components/Icons'
 import { ROUTES, SITE } from '@/data/portfolio'
 
 const PRIMARY_NAV = ROUTES.filter((route) => route.path !== '/start-project')
@@ -173,16 +173,35 @@ export function SiteHeader({ overlayHero = false }: { overlayHero?: boolean }) {
                 href={SITE.contact.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center border border-white/15 py-3 text-white/80 transition hover:border-white/40 hover:text-white"
+                className="flex items-center justify-center gap-2 border border-white/15 py-3 text-white/85 transition hover:border-white/40 hover:text-white"
               >
-                WhatsApp
+                <SocialIcon name="whatsapp" className="h-3.5 w-3.5" />
+                <span>WhatsApp</span>
               </a>
               <a
                 href={`mailto:${SITE.contact.email}`}
-                className="flex items-center justify-center border border-white/15 py-3 text-white/80 transition hover:border-white/40 hover:text-white"
+                className="flex items-center justify-center gap-2 border border-white/15 py-3 text-white/85 transition hover:border-white/40 hover:text-white"
               >
-                Email
+                <SocialIcon name="email" className="h-3.5 w-3.5" />
+                <span>Email</span>
               </a>
+            </div>
+
+            <div className="flex items-center justify-center gap-3 pt-2">
+              {SITE.contact.socials
+                .filter((s) => s.id !== 'email' && s.id !== 'whatsapp')
+                .map((social) => (
+                  <a
+                    key={social.id}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={social.label}
+                    className="flex h-9 w-9 items-center justify-center border border-white/15 text-white/75 transition hover:border-[#4f7eff] hover:text-white"
+                  >
+                    <SocialIcon name={social.id} className="h-4 w-4" />
+                  </a>
+                ))}
             </div>
           </div>
         </div>
@@ -226,9 +245,11 @@ export function SiteFooter() {
                 href={item.href}
                 target={item.external ? '_blank' : undefined}
                 rel={item.external ? 'noopener noreferrer' : undefined}
-                className="nav-link text-white/80 hover:text-white"
+                aria-label={item.label}
+                className="nav-link inline-flex items-center gap-2 text-white/80 hover:text-white"
               >
-                {item.label}
+                <SocialIcon name={item.id} className="h-3.5 w-3.5 text-[#8da9fa]" />
+                <span>{item.label}</span>
               </a>
             ))}
           </div>
