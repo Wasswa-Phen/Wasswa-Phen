@@ -19,15 +19,17 @@ export function ContactPage() {
     event.preventDefault()
     if (submitting) return
 
+    const formData = new FormData(event.currentTarget)
+
     setSubmitting(true)
     setStatus({ tone: 'info', message: 'Sending your message directly to Stephen...' })
 
     const result = await submitPortfolioForm({
       type: 'inquiry',
-      name,
-      email,
-      message,
-      botcheck,
+      name: String(formData.get('name') ?? name),
+      email: String(formData.get('email') ?? email),
+      message: String(formData.get('message') ?? message),
+      botcheck: String(formData.get('botcheck') ?? botcheck),
     })
 
     setStatus(result)

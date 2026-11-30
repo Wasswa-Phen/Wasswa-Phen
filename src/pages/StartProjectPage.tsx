@@ -28,7 +28,7 @@ export function StartProjectPage() {
   )
   const [budget, setBudget] = useState('')
   const [timeline, setTimeline] = useState('')
-  const [details, setDetails] = useState('')
+  const [message, setMessage] = useState('')
   const [botcheck, setBotcheck] = useState('')
   const [submitting, setSubmitting] = useState(false)
   const [status, setStatus] = useState<SubmissionStatus>({ tone: 'idle', message: '' })
@@ -47,27 +47,21 @@ export function StartProjectPage() {
     event.preventDefault()
     if (submitting) return
 
-    if (!phone.trim() || !service || !budget || !timeline) {
-      setStatus({
-        tone: 'error',
-        message: 'Please complete your phone number, service discipline, budget, and expected timeline.',
-      })
-      return
-    }
+    const formData = new FormData(event.currentTarget)
 
     setSubmitting(true)
     setStatus({ tone: 'info', message: 'Sending your project brief directly to Stephen...' })
 
     const result = await submitPortfolioForm({
       type: 'project',
-      name,
-      email,
-      phone,
-      service,
-      budget,
-      timeline,
-      message: details,
-      botcheck,
+      name: String(formData.get('name') ?? name),
+      email: String(formData.get('email') ?? email),
+      phone: String(formData.get('phone') ?? phone),
+      service: String(formData.get('service') ?? service),
+      budget: String(formData.get('budget') ?? budget),
+      timeline: String(formData.get('timeline') ?? timeline),
+      message: String(formData.get('message') ?? message),
+      botcheck: String(formData.get('botcheck') ?? botcheck),
     })
 
     setStatus(result)
@@ -78,7 +72,7 @@ export function StartProjectPage() {
       setService('')
       setBudget('')
       setTimeline('')
-      setDetails('')
+      setMessage('')
       setBotcheck('')
     }
     setSubmitting(false)
@@ -286,13 +280,13 @@ export function StartProjectPage() {
                   </label>
                   <textarea
                     id="project-details"
-                    name="details"
+                    name="message"
                     rows={5}
                     required
                     maxLength={2000}
                     placeholder="Tell me about your project, target audience, primary objectives, key features needed, and any reference inspirations..."
-                    value={details}
-                    onChange={(e) => setDetails(e.target.value)}
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
                     className="field-input resize-y"
                   />
                 </div>

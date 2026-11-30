@@ -20,10 +20,28 @@ export interface PortfolioFormPayload {
   botcheck?: string
 }
 
+function formatProjectMessage(fields: {
+  phone: string
+  service: string
+  budget: string
+  timeline: string
+  details: string
+}): string {
+  return [
+    `Phone / WhatsApp: ${fields.phone}`,
+    `Service Needed: ${fields.service}`,
+    `Budget (UGX): ${fields.budget}`,
+    `Expected Timeline: ${fields.timeline}`,
+    '',
+    'Project Details & Scope:',
+    fields.details,
+  ].join('\n')
+}
+
 export async function submitPortfolioForm(payload: PortfolioFormPayload): Promise<SubmissionStatus> {
   const name = payload.name.trim()
   const email = payload.email.trim()
-  const message = payload.message.trim()
+  const rawMessage = payload.message.trim()
   const phone = (payload.phone ?? '').trim()
   const service = (payload.service ?? '').trim()
   const budget = (payload.budget ?? '').trim()
@@ -54,10 +72,10 @@ export async function submitPortfolioForm(payload: PortfolioFormPayload): Promis
     // localStorage may be restricted; continue safely
   }
 
-  if (!name || !email || !message) {
+  if (!name || !email) {
     return {
       tone: 'error',
-      message: 'Please complete all required fields before sending.',
+      message: 'Please enter your name and email address before submitting.',
     }
   }
 
@@ -65,6 +83,23 @@ export async function submitPortfolioForm(payload: PortfolioFormPayload): Promis
     return {
       tone: 'error',
       message: 'Please enter a valid email address.',
+    }
+  }
+
+  if (payload.type === 'project' && (!phone || !service || !budget || !timeline)) {
+    return {
+      tone: 'error',
+      message: 'Please complete your phone number, service discipline, budget in UGX, and expected timeline.',
+    }
+  }
+
+  if (!rawMessage) {
+    return {
+      tone: 'error',
+      message:
+        payload.type === 'project'
+          ? 'Please share your project details and scope before submitting.'
+          : 'Please describe your inquiry before sending.',
     }
   }
 
@@ -77,9 +112,20 @@ export async function submitPortfolioForm(payload: PortfolioFormPayload): Promis
   if (phone.length > 50) {
     return { tone: 'error', message: 'Phone number exceeds the 50 character limit.' }
   }
-  if (message.length > 2000) {
+  if (rawMessage.length > 2000) {
     return { tone: 'error', message: 'Message exceeds the 2000 character limit.' }
   }
+
+  const formattedMessage =
+    payload.type === 'project'
+      ? formatProjectMessage({
+          phone,
+          service,
+          budget,
+          timeline,
+          details: rawMessage,
+        })
+      : rawMessage
 
   const body = {
     type: payload.type,
@@ -89,8 +135,8 @@ export async function submitPortfolioForm(payload: PortfolioFormPayload): Promis
     service,
     budget,
     timeline,
-    message,
-    details: message,
+    message: formattedMessage,
+    details: rawMessage,
     timestamp: new Date().toISOString(),
   }
 
