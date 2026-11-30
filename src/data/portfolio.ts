@@ -116,7 +116,7 @@ export const SITE = {
     ],
   },
   googleAppsScriptUrl:
-    'https://script.google.com/macros/s/AKfycbyrB9bh0K9ZrwxAG4yKNEXuwapAk04Aa56mRMX_h6dCXZoP54LdEUwH1793dcue1Uw2/exec',
+    'https://script.google.com/macros/s/AKfycbxCrYWGljy6VRhz_a4wJRZ7A3J_pc9OpKnB4VAYftwpZw0pKNVMa4qxEdRA_uhhTn9i/exec',
 } as const
 
 export const SERVICES: ServiceItem[] = [
