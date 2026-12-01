@@ -1,38 +1,32 @@
-import { Link } from 'react-router-dom'
-import { Arrow } from '@/components/Icons'
+import { ButtonLink } from '@/components/Button'
 
 export function ProjectCtaBanner() {
   return (
-    <section className="bg-[#4f7eff] text-[#04183e]">
-      <div className="mx-auto max-w-[1440px] px-5 py-24 md:px-10 md:py-28 lg:px-16">
-        <p className="eyebrow">Start a project</p>
-        <div className="mt-10 grid items-end gap-10 md:grid-cols-12">
+    <section className="relative overflow-hidden border-t border-white/15 bg-brand-navy text-white">
+      <div className="hero-grid absolute inset-0 opacity-15" aria-hidden="true" />
+      <div className="relative z-10 mx-auto max-w-[1440px] px-5 py-16 md:px-10 md:py-24 lg:px-16">
+        <p className="eyebrow text-brand-accent">Start a project</p>
+        <div className="mt-8 grid items-end gap-10 md:grid-cols-12">
           <div className="md:col-span-8">
-            <h2 className="font-display text-[clamp(3.3rem,7.8vw,8rem)] font-semibold leading-[0.84] tracking-[-0.07em]">
+            <h2 className="font-display text-[clamp(2.8rem,7vw,6.8rem)] font-semibold leading-[0.88] tracking-[-0.065em]">
               Let’s create
               <br />
-              something exceptional.
+              something <span className="text-brand-accent">exceptional.</span>
             </h2>
           </div>
-          <div className="md:col-span-4">
-            <p className="text-sm leading-7 text-[#04183e]/90">
+          <div className="border-t border-white/15 pt-6 md:col-span-4 md:border-l md:border-t-0 md:pl-8 md:pt-0">
+            <p className="text-sm leading-7 text-white/80">
               Have an idea, a design need, or a digital experience to shape? Share your requirements and estimated
               budget in UGX.
             </p>
-            <Link
-              to="/start-project"
-              className="mt-8 flex items-center justify-between border-t border-[#04183e]/40 py-5 text-xs font-bold uppercase tracking-[0.16em] transition hover:border-[#04183e]"
-            >
-              <span>Start a project</span>
-              <Arrow diagonal />
-            </Link>
-            <Link
-              to="/contact"
-              className="flex items-center justify-between border-t border-[#04183e]/20 py-4 text-[11px] font-bold uppercase tracking-[0.16em] text-[#04183e]/75 transition hover:text-[#04183e]"
-            >
-              <span>Direct contact &amp; inquiry</span>
-              <Arrow />
-            </Link>
+            <div className="mt-7 flex flex-col gap-3">
+              <ButtonLink to="/start-project" variant="primary" icon="diagonal" fullWidth>
+                Start a project
+              </ButtonLink>
+              <ButtonLink to="/contact" variant="secondary" surface="dark" icon="arrow" fullWidth>
+                Direct contact &amp; inquiry
+              </ButtonLink>
+            </div>
           </div>
         </div>
       </div>

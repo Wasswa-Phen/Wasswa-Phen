@@ -34,29 +34,29 @@ export function ContactChannels() {
 
   return (
     <div>
-      <address className="not-italic border-t border-[#071d49]/20">
+      <address className="not-italic border-t border-brand-border">
         {channels.map((channel) => (
           <a
             key={channel.label}
             href={channel.href}
             target={channel.external ? '_blank' : undefined}
             rel={channel.external ? 'noopener noreferrer' : undefined}
-            className="group flex items-center justify-between gap-4 border-b border-[#071d49]/20 py-5 transition hover:border-[#2f5dcc]"
+            className="group flex items-center justify-between gap-4 border-b border-brand-border py-5 transition hover:border-brand-action"
           >
             <div className="flex items-center gap-4">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-[#071d49]/15 bg-white text-[#2f5dcc] transition group-hover:border-[#071d49] group-hover:bg-[#071d49] group-hover:text-white">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-brand-border bg-white text-brand-action transition group-hover:border-brand-action group-hover:bg-brand-action group-hover:text-white">
                 <SocialIcon name={channel.icon} className="h-4 w-4" />
               </span>
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#2f5dcc]">
+                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-action">
                   {channel.label}
                 </p>
-                <p className="font-display mt-1 break-all text-lg font-semibold tracking-[-0.02em] text-[#071d49] transition group-hover:text-[#2f5dcc]">
+                <p className="font-display mt-1 break-all text-lg font-semibold tracking-[-0.02em] text-brand-navy transition group-hover:text-brand-action">
                   {channel.value}
                 </p>
               </div>
             </div>
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#071d49]/20 text-[#071d49] transition group-hover:rotate-45 group-hover:border-[#071d49] group-hover:bg-[#071d49] group-hover:text-white">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-brand-border text-brand-navy transition group-hover:rotate-45 group-hover:border-brand-action group-hover:bg-brand-action group-hover:text-white">
               <Arrow diagonal />
             </span>
           </a>
@@ -64,7 +64,7 @@ export function ContactChannels() {
       </address>
 
       <div className="mt-10">
-        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#4b5e83]">
+        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-navy/75">
           GitHub &amp; Social Profiles
         </p>
         <div className="mt-4 flex flex-wrap gap-2">
@@ -76,7 +76,7 @@ export function ContactChannels() {
                 href={social.href}
                 target={social.external ? '_blank' : undefined}
                 rel={social.external ? 'noopener noreferrer' : undefined}
-                className="inline-flex items-center gap-2 border border-[#071d49]/20 bg-white px-4 py-2.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[#071d49] transition hover:border-[#071d49] hover:bg-[#071d49] hover:text-white"
+                className="inline-flex items-center gap-2 border border-brand-border bg-white px-4 py-2.5 text-[10px] font-bold uppercase tracking-[0.14em] text-brand-navy transition hover:border-brand-navy hover:bg-brand-navy hover:text-white"
               >
                 <SocialIcon name={social.id} className="h-3.5 w-3.5" />
                 <span>{social.label}</span>

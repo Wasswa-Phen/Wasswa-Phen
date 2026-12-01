@@ -28,7 +28,7 @@ export function FormStatusNotice({ status }: { status: SubmissionStatus }) {
       : status.tone === 'error'
         ? 'border-red-700/30 bg-red-50 text-red-900'
         : status.tone === 'info'
-          ? 'border-[#2f5dcc]/30 bg-[#dbe5fb]/60 text-[#071d49]'
+          ? 'border-brand-action/30 bg-brand-canvas text-brand-navy'
           : 'border-transparent bg-transparent text-transparent'
 
   return (
