@@ -1,5 +1,6 @@
 import { ButtonLink } from '@/components/Button'
-import { EditorialImage, Reveal } from '@/components/Motion'
+import { HeroBackdrop, Reveal } from '@/components/Motion'
+import { SITE } from '@/data/portfolio'
 
 export function PageHeader({
   eyebrow,
@@ -8,8 +9,8 @@ export function PageHeader({
   intro,
   actionLabel,
   actionTo,
-  imageSrc,
-  imageAlt,
+  backgroundSrc = SITE.visuals.philosophyArchitecture,
+  backgroundAlt = '',
   imageTag,
   imageCaption,
 }: {
@@ -19,78 +20,48 @@ export function PageHeader({
   intro: string
   actionLabel?: string
   actionTo?: string
-  imageSrc?: string
-  imageAlt?: string
+  backgroundSrc?: string
+  backgroundAlt?: string
   imageTag?: string
   imageCaption?: string
 }) {
   return (
-    <section className="relative overflow-hidden bg-brand-navy text-white">
-      <div className="hero-grid absolute inset-0 opacity-20" aria-hidden="true" />
-      <div className="relative z-10 mx-auto max-w-[1440px] px-5 pb-14 pt-12 md:px-10 md:pb-20 md:pt-16 lg:px-16">
-        {imageSrc && imageAlt ? (
-          <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
-            <div className="lg:col-span-7">
-              <Reveal delay={0}>
-                <p className="eyebrow text-brand-accent">{eyebrow}</p>
-              </Reveal>
-              <Reveal delay={70}>
-                <h1 className="font-display mt-5 text-[clamp(2.5rem,5.6vw,5rem)] font-semibold leading-[0.93] tracking-[-0.06em]">
-                  {title}
-                  {accent && <span className="text-brand-accent"> {accent}</span>}
-                </h1>
-              </Reveal>
-              <Reveal delay={140}>
-                <div className="mt-7 max-w-xl border-l border-white/20 pl-5">
-                  <p className="text-sm leading-7 text-white/80 md:text-base">{intro}</p>
-                  {actionLabel && actionTo && (
-                    <div className="mt-5">
-                      <ButtonLink to={actionTo} variant="tertiary" surface="dark" icon="arrow">
-                        {actionLabel}
-                      </ButtonLink>
-                    </div>
-                  )}
-                </div>
-              </Reveal>
-            </div>
+    <section className="relative overflow-hidden border-b border-white/15 bg-brand-navy text-white">
+      <HeroBackdrop src={backgroundSrc} alt={backgroundAlt} />
 
-            <div className="lg:col-span-5">
-              <EditorialImage
-                src={imageSrc}
-                alt={imageAlt}
-                indexTag={imageTag}
-                caption={imageCaption}
-                surface="dark"
-                priority
-                parallax
-                delay={110}
-                aspectClass="aspect-[16/10]"
-              />
-            </div>
-          </div>
-        ) : (
-          <div className="grid gap-8 md:grid-cols-12 md:items-end">
-            <div className="md:col-span-8">
-              <Reveal delay={0}>
-                <p className="eyebrow text-brand-accent">{eyebrow}</p>
-              </Reveal>
-              <Reveal delay={70}>
-                <h1 className="font-display mt-6 text-[clamp(2.6rem,6.2vw,5.4rem)] font-semibold leading-[0.92] tracking-[-0.06em]">
-                  {title}
-                  {accent && <span className="text-brand-accent"> {accent}</span>}
-                </h1>
-              </Reveal>
-            </div>
-            <Reveal delay={130} className="border-l border-white/15 pl-6 md:col-span-4">
-              <p className="text-sm leading-7 text-white/80 md:text-base">{intro}</p>
-              {actionLabel && actionTo && (
-                <div className="mt-6">
-                  <ButtonLink to={actionTo} variant="tertiary" surface="dark" icon="arrow">
-                    {actionLabel}
-                  </ButtonLink>
-                </div>
-              )}
+      <div className="relative z-10 mx-auto max-w-[1440px] px-5 pb-12 pt-14 md:px-10 md:pb-16 md:pt-20 lg:px-16 lg:pt-24">
+        <div className="grid gap-8 md:grid-cols-12 md:items-end lg:gap-12">
+          <div className="md:col-span-7 lg:col-span-8">
+            <Reveal delay={0}>
+              <p className="eyebrow text-brand-accent">{eyebrow}</p>
             </Reveal>
+            <Reveal delay={70}>
+              <h1 className="font-display mt-6 text-[clamp(2.65rem,6.2vw,5.5rem)] font-semibold leading-[0.92] tracking-[-0.06em]">
+                {title}
+                {accent && <span className="text-brand-accent"> {accent}</span>}
+              </h1>
+            </Reveal>
+          </div>
+
+          <Reveal
+            delay={130}
+            className="border-l-2 border-brand-accent bg-brand-navy/60 p-5 backdrop-blur-sm md:col-span-5 md:p-6 lg:col-span-4"
+          >
+            <p className="text-sm leading-7 text-white/90 md:text-base">{intro}</p>
+            {actionLabel && actionTo && (
+              <div className="mt-5">
+                <ButtonLink to={actionTo} variant="tertiary" surface="dark" icon="arrow">
+                  {actionLabel}
+                </ButtonLink>
+              </div>
+            )}
+          </Reveal>
+        </div>
+
+        {(imageTag || imageCaption) && (
+          <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-4 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/65 md:mt-14">
+            <span>{imageTag ?? SITE.brand}</span>
+            <span>{imageCaption ?? `Location — ${SITE.locationShort}`}</span>
           </div>
         )}
       </div>

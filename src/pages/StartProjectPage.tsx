@@ -89,10 +89,9 @@ export function StartProjectPage() {
         intro="Share your goals, scope, timeline, and budget in UGX. I will review your brief and respond with a clear proposed direction or direct consultation."
         actionLabel="General contact page"
         actionTo="/contact"
-        imageSrc={SITE.visuals.studioCraft}
-        imageAlt="Studio laptop showing structured wireframes alongside brand specification cards"
-        imageTag="PROJECT BRIEF"
-        imageCaption="Scoped Direction & UGX Estimation"
+        backgroundSrc={SITE.visuals.brandIdentity}
+        imageTag="PROJECT BRIEF · UGX"
+        imageCaption="Scoped Direction & Estimation"
       />
 
       <section className="bg-brand-canvas text-brand-navy">

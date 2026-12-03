@@ -45,6 +45,7 @@ export const SITE = {
   portraitSrc: '/assets/wasswa-stephen.png',
   portraitAlt: 'Professional portrait of Wasswa Stephen',
   visuals: {
+    heroHome: '/assets/visuals/hero-home-backdrop.jpg',
     studioCraft: '/assets/visuals/studio-craft.jpg',
     philosophyArchitecture: '/assets/visuals/philosophy-architecture.jpg',
     collaborationBrief: '/assets/visuals/collaboration-brief.jpg',
@@ -52,6 +53,7 @@ export const SITE = {
     landingPages: '/assets/visuals/service-landing-pages.jpg',
     brandIdentity: '/assets/visuals/service-brand-identity.jpg',
     digitalMedia: '/assets/visuals/service-digital-media.jpg',
+    digitalPresentations: '/assets/visuals/service-digital-presentations.jpg',
   },
   availability: {
     status: 'Available for projects',
@@ -175,8 +177,8 @@ export const SERVICES: ServiceItem[] = [
     category: 'Digital Experience',
     description: 'Responsive digital experiences where strong visual direction meets intuitive interaction.',
     briefOption: 'Web Development / Full Build',
-    imageSrc: '/assets/visuals/studio-craft.jpg',
-    imageAlt: 'Creative technologist studio laptop displaying structured web layout grids',
+    imageSrc: '/assets/visuals/service-landing-pages.jpg',
+    imageAlt: 'Modern laptop on travertine block showing responsive web architecture',
   },
   {
     number: '06',
@@ -193,8 +195,8 @@ export const SERVICES: ServiceItem[] = [
     category: 'Conversion & Presence',
     description: 'Focused website and landing page builds structured to communicate clearly and drive inquiries.',
     briefOption: 'Website & Landing Page Design',
-    imageSrc: '/assets/visuals/service-landing-pages.jpg',
-    imageAlt: 'Laptop on travertine plinth showing a high-clarity landing page layout',
+    imageSrc: '/assets/visuals/studio-craft.jpg',
+    imageAlt: 'Studio laptop displaying structured landing page layout grids and brand swatches',
   },
   {
     number: '08',

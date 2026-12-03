@@ -14,9 +14,8 @@ export function ServicesPage() {
         title="Creative capability, designed around"
         accent="clarity."
         intro="A focused set of visual and digital design services for ideas that need to communicate with confidence."
-        imageSrc={SITE.visuals.brandIdentity}
-        imageAlt="Deep navy cloth brand guidelines book, stationery cards, and grid rulers"
-        imageTag="01 — 09"
+        backgroundSrc={SITE.visuals.philosophyArchitecture}
+        imageTag="DISCIPLINES · 01 — 09"
         imageCaption="Visual, Brand & Digital Systems"
       />
 

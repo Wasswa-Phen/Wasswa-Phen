@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { ButtonLink } from '@/components/Button'
 import { Arrow, SocialIcon } from '@/components/Icons'
 import { PageShell, SiteHeader } from '@/components/Layout'
-import { EditorialImage, Reveal } from '@/components/Motion'
+import { EditorialImage, HeroBackdrop, Reveal } from '@/components/Motion'
 import { ProjectCtaBanner } from '@/components/ProjectCtaBanner'
 import { SelectedWorkCard } from '@/components/SelectedWorkCard'
 import { PROJECTS, SERVICES, SITE } from '@/data/portfolio'
@@ -12,9 +12,9 @@ const FEATURED_SERVICES = [SERVICES[0], SERVICES[1], SERVICES[4]]
 export function HomePage() {
   return (
     <PageShell includeHeader={false}>
-      {/* Hero — Dominant Brand Navy */}
-      <section className="relative bg-brand-navy text-white">
-        <div className="hero-grid absolute inset-0 opacity-20" aria-hidden="true" />
+      {/* Hero — Full-Bleed Architectural Background Image with Brand Navy Scrim */}
+      <section className="relative overflow-hidden bg-brand-navy text-white">
+        <HeroBackdrop src={SITE.visuals.heroHome} />
         <SiteHeader overlayHero />
 
         <div className="relative z-10 mx-auto max-w-[1440px] px-5 pb-8 pt-8 md:px-10 md:pb-10 md:pt-12 lg:px-16 lg:pt-14">

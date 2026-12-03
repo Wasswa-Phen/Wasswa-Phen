@@ -257,6 +257,77 @@ export function EditorialImage({
   )
 }
 
+export function HeroBackdrop({
+  src,
+  alt = '',
+  overlayStrength = 'standard',
+}: {
+  src: string
+  alt?: string
+  overlayStrength?: 'standard' | 'strong'
+}) {
+  const imgRef = useRef<HTMLImageElement | null>(null)
+  const [loaded, setLoaded] = useState<boolean>(() => prefersReducedMotion())
+
+  useEffect(() => {
+    setLoaded(true)
+    if (prefersReducedMotion()) return
+
+    let rafId = 0
+    const updateParallax = () => {
+      rafId = 0
+      const img = imgRef.current
+      if (!img) return
+      const y = Math.min(window.scrollY, 900)
+      if (y <= 900) {
+        img.style.transform = `translate3d(0, ${(y * 0.16).toFixed(1)}px, 0) scale(1.06)`
+      }
+    }
+
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateParallax)
+      }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId)
+      window.removeEventListener('scroll', onScroll)
+    }
+  }, [])
+
+  const horizontalScrim =
+    overlayStrength === 'strong'
+      ? 'from-brand-navy/94 via-brand-navy/80 to-brand-navy/52'
+      : 'from-brand-navy/90 via-brand-navy/72 to-brand-navy/36'
+
+  return (
+    <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-brand-navy" aria-hidden={alt === ''}>
+      <img
+        ref={imgRef}
+        src={src}
+        alt={alt}
+        loading="eager"
+        decoding="async"
+        fetchPriority="high"
+        style={{
+          transform: loaded ? 'translate3d(0, 0, 0) scale(1.06)' : 'translate3d(0, 0, 0) scale(1.13)',
+          opacity: loaded ? 0.88 : 0,
+          transition: 'transform 1400ms cubic-bezier(0.16, 1, 0.3, 1), opacity 900ms ease-out',
+        }}
+        className="h-full w-full object-cover object-center will-change-transform"
+      />
+      {/* Directional left-to-right readability scrim */}
+      <div className={`absolute inset-0 bg-gradient-to-r ${horizontalScrim}`} />
+      {/* Top & bottom architectural vignette */}
+      <div className="absolute inset-0 bg-gradient-to-b from-brand-navy/55 via-transparent to-brand-navy/85" />
+      {/* Signature PHENY 96px architectural grid */}
+      <div className="hero-grid absolute inset-0 opacity-20" />
+    </div>
+  )
+}
+
 export function ScrollProgressBar() {
   const barRef = useRef<HTMLDivElement | null>(null)
 

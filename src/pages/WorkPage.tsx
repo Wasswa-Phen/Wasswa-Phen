@@ -17,9 +17,8 @@ export function WorkPage() {
         intro="My approach brings visual communication, interface thinking and technical curiosity together. Every design direction is shaped to be clear, useful and built with intention."
         actionLabel="Start a conversation"
         actionTo="/contact"
-        imageSrc={SITE.visuals.philosophyArchitecture}
-        imageAlt="Architectural stone and deep navy glass geometry representing structured digital systems"
-        imageTag="SELECTED WORK"
+        backgroundSrc={SITE.visuals.digitalPresentations}
+        imageTag="SELECTED WORK · CASE STUDY"
         imageCaption="Intentional Digital Architecture"
       />
 

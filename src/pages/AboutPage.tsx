@@ -15,8 +15,7 @@ export function AboutPage() {
         title="Where visual thinking meets"
         accent="purposeful technology."
         intro={about.summaryPrimary}
-        imageSrc={SITE.visuals.studioCraft}
-        imageAlt="Creative technologist desk with UI wireframes, grid sketchbook, and brand swatches"
+        backgroundSrc={SITE.visuals.studioCraft}
         imageTag="STUDIO · KAMPALA"
         imageCaption="Visual Thinking & Engineering"
       />

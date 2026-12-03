@@ -52,8 +52,7 @@ export function ContactPage() {
         intro="Have an idea, a design need, or a digital experience to shape? Reach out directly or send an inquiry below."
         actionLabel="Prefer a full project brief?"
         actionTo="/start-project"
-        imageSrc={SITE.visuals.collaborationBrief}
-        imageAlt="Architectural consultation blueprints, pen, and digital devices on a deep navy desk"
+        backgroundSrc={SITE.visuals.collaborationBrief}
         imageTag="CONTACT · KAMPALA"
         imageCaption="Direct Channels & Consultation"
       />
