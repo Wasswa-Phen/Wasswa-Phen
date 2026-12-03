@@ -109,9 +109,29 @@
       background-color 200ms ease,
       border-color 200ms ease,
       color 200ms ease,
+      transform 160ms ease,
       opacity 200ms ease;
     cursor: pointer;
     white-space: nowrap;
+  }
+
+  .btn:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  .btn-icon-arrow,
+  .btn-icon-diagonal {
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .btn:hover:not(:disabled) .btn-icon-arrow,
+  .btn-tertiary:hover .btn-icon-arrow {
+    transform: translate3d(4px, 0, 0);
+  }
+
+  .btn:hover:not(:disabled) .btn-icon-diagonal,
+  .btn-tertiary:hover .btn-icon-diagonal {
+    transform: translate3d(3px, -3px, 0);
   }
 
   .btn:disabled {
@@ -248,6 +268,69 @@
 
   .project-visual:hover .school-card {
     transform: rotate(0deg) scale(1.02);
+  }
+
+  /* Route Entrance, Hero Mask & Status Pulse */
+  @keyframes routeEnter {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 10px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  .route-stage {
+    animation: routeEnter 440ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes heroLineRise {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 100%, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  .hero-line-reveal {
+    display: block;
+    animation: heroLineRise 760ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @keyframes drawerEnter {
+    from {
+      opacity: 0;
+      transform: translate3d(0, -10px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  .mobile-drawer-enter {
+    animation: drawerEnter 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes statusPulseRing {
+    0% {
+      transform: scale(1);
+      opacity: 0.75;
+    }
+    70%,
+    100% {
+      transform: scale(2.4);
+      opacity: 0;
+    }
+  }
+
+  .status-pulse-ring {
+    animation: statusPulseRing 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
   }
 
   /* Architectural Form Controls */

@@ -30,7 +30,18 @@ function getButtonClasses({
 
 function renderIcon(icon: ButtonIcon) {
   if (icon === 'none') return null
-  return <Arrow diagonal={icon === 'diagonal'} className="h-4 w-4 shrink-0" />
+  return (
+    <span
+      aria-hidden="true"
+      className={
+        icon === 'diagonal'
+          ? 'btn-icon-diagonal inline-flex shrink-0'
+          : 'btn-icon-arrow inline-flex shrink-0'
+      }
+    >
+      <Arrow diagonal={icon === 'diagonal'} className="h-4 w-4 shrink-0" />
+    </span>
+  )
 }
 
 export function Button({

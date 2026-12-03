@@ -3,7 +3,9 @@ import { Button, ButtonLink } from '@/components/Button'
 import { ContactChannels } from '@/components/ContactChannels'
 import { FormStatusNotice, HoneypotField } from '@/components/FormStatusNotice'
 import { PageShell } from '@/components/Layout'
+import { EditorialImage, Reveal } from '@/components/Motion'
 import { PageHeader } from '@/components/PageHeader'
+import { SITE } from '@/data/portfolio'
 import { type SubmissionStatus, submitPortfolioForm } from '@/lib/formSubmission'
 
 export function ContactPage() {
@@ -50,28 +52,46 @@ export function ContactPage() {
         intro="Have an idea, a design need, or a digital experience to shape? Reach out directly or send an inquiry below."
         actionLabel="Prefer a full project brief?"
         actionTo="/start-project"
+        imageSrc={SITE.visuals.collaborationBrief}
+        imageAlt="Architectural consultation blueprints, pen, and digital devices on a deep navy desk"
+        imageTag="CONTACT · KAMPALA"
+        imageCaption="Direct Channels & Consultation"
       />
 
       <section className="bg-brand-canvas text-brand-navy">
         <div className="mx-auto max-w-[1440px] px-5 py-16 md:px-10 md:py-24 lg:px-16">
           <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-5">
-              <p className="eyebrow text-brand-action">Direct Channels</p>
-              <h2 className="font-display mt-5 text-3xl font-semibold tracking-[-0.04em] md:text-4xl">
-                Reach Stephen directly.
-              </h2>
-              <p className="mt-4 text-sm leading-7 text-brand-navy/80">
-                Available for design, web development, UI/UX architecture, and digital production inquiries in Kampala
-                and remotely.
-              </p>
+              <EditorialImage
+                src={SITE.portraitSrc}
+                alt={SITE.portraitAlt}
+                indexTag={`${SITE.brand} · ${SITE.locationShort}`}
+                caption="Kampala, Uganda · Remote Worldwide"
+                surface="light"
+                parallax
+                aspectClass="aspect-[16/11]"
+                imgClassName="object-cover object-[center_14%]"
+                className="mb-8"
+              />
 
-              <div className="mt-8">
-                <ContactChannels />
-              </div>
+              <Reveal delay={60}>
+                <p className="eyebrow text-brand-action">Direct Channels</p>
+                <h2 className="font-display mt-5 text-3xl font-semibold tracking-[-0.04em] md:text-4xl">
+                  Reach Stephen directly.
+                </h2>
+                <p className="mt-4 text-sm leading-7 text-brand-navy/80">
+                  Available for design, web development, UI/UX architecture, and digital production inquiries in Kampala
+                  and remotely.
+                </p>
+
+                <div className="mt-8">
+                  <ContactChannels />
+                </div>
+              </Reveal>
             </div>
 
             <div className="lg:col-span-7">
-              <div className="border border-brand-border bg-white p-7 md:p-10">
+              <Reveal delay={100} className="border border-brand-border bg-white p-7 md:p-10">
                 <div className="flex flex-wrap items-center justify-between gap-4 border-b border-brand-border pb-6">
                   <div>
                     <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-action">
@@ -157,7 +177,7 @@ export function ContactPage() {
 
                   <FormStatusNotice status={status} />
                 </form>
-              </div>
+              </Reveal>
             </div>
           </div>
         </div>

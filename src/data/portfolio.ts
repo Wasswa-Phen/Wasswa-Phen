@@ -4,6 +4,8 @@ export interface ServiceItem {
   category: string
   description: string
   briefOption: string
+  imageSrc: string
+  imageAlt: string
 }
 
 export interface ProjectItem {
@@ -17,6 +19,8 @@ export interface ProjectItem {
   displayUrl: string
   logoSrc: string
   logoAlt: string
+  showcaseSrc: string
+  showcaseAlt: string
   highlights: string[]
 }
 
@@ -40,6 +44,15 @@ export const SITE = {
     'I turn ideas into thoughtful digital experiences through design, technology, and purposeful problem-solving.',
   portraitSrc: '/assets/wasswa-stephen.png',
   portraitAlt: 'Professional portrait of Wasswa Stephen',
+  visuals: {
+    studioCraft: '/assets/visuals/studio-craft.jpg',
+    philosophyArchitecture: '/assets/visuals/philosophy-architecture.jpg',
+    collaborationBrief: '/assets/visuals/collaboration-brief.jpg',
+    webUiux: '/assets/visuals/service-web-uiux.jpg',
+    landingPages: '/assets/visuals/service-landing-pages.jpg',
+    brandIdentity: '/assets/visuals/service-brand-identity.jpg',
+    digitalMedia: '/assets/visuals/service-digital-media.jpg',
+  },
   availability: {
     status: 'Available for projects',
     detail: 'Design & Development',
@@ -126,6 +139,8 @@ export const SERVICES: ServiceItem[] = [
     category: 'Visual Communication',
     description: 'Campaigns, visual graphics and communication assets that make ideas clear and memorable.',
     briefOption: 'Graphic Design, Posters & Flyers',
+    imageSrc: '/assets/visuals/service-graphic-print.jpg',
+    imageAlt: 'Swiss-style geometric graphic design grid compositions on warm paper',
   },
   {
     number: '02',
@@ -133,6 +148,8 @@ export const SERVICES: ServiceItem[] = [
     category: 'Brand Systems',
     description: 'Distinct identity systems built to give growing brands confidence and consistency.',
     briefOption: 'Brand & Visual Identity',
+    imageSrc: '/assets/visuals/service-brand-identity.jpg',
+    imageAlt: 'Deep navy cloth brand guidelines book, stationery cards, and grid rulers',
   },
   {
     number: '03',
@@ -140,6 +157,8 @@ export const SERVICES: ServiceItem[] = [
     category: 'Print & Campaign',
     description: 'Event posters, promotional flyers and editorial print layouts structured for immediate readability.',
     briefOption: 'Graphic Design, Posters & Flyers',
+    imageSrc: '/assets/visuals/service-posters-flyers.jpg',
+    imageAlt: 'Three framed minimalist exhibition posters in deep navy and cobalt blue',
   },
   {
     number: '04',
@@ -147,6 +166,8 @@ export const SERVICES: ServiceItem[] = [
     category: 'Digital Campaigns',
     description: 'Cohesive campaign visuals and adaptable social assets designed for clarity across digital channels.',
     briefOption: 'Social Media Content & Assets',
+    imageSrc: '/assets/visuals/service-social-campaigns.jpg',
+    imageAlt: 'Smartphones alongside modular square social media campaign cards',
   },
   {
     number: '05',
@@ -154,6 +175,8 @@ export const SERVICES: ServiceItem[] = [
     category: 'Digital Experience',
     description: 'Responsive digital experiences where strong visual direction meets intuitive interaction.',
     briefOption: 'Web Development / Full Build',
+    imageSrc: '/assets/visuals/studio-craft.jpg',
+    imageAlt: 'Creative technologist studio laptop displaying structured web layout grids',
   },
   {
     number: '06',
@@ -161,6 +184,8 @@ export const SERVICES: ServiceItem[] = [
     category: 'Product Interface',
     description: 'User-centered interface systems, wireframes and user journeys shaped around real workflows.',
     briefOption: 'UI/UX & Product Design',
+    imageSrc: '/assets/visuals/service-web-uiux.jpg',
+    imageAlt: 'Desktop monitor and tablet displaying a modular UI/UX design system',
   },
   {
     number: '07',
@@ -168,6 +193,8 @@ export const SERVICES: ServiceItem[] = [
     category: 'Conversion & Presence',
     description: 'Focused website and landing page builds structured to communicate clearly and drive inquiries.',
     briefOption: 'Website & Landing Page Design',
+    imageSrc: '/assets/visuals/service-landing-pages.jpg',
+    imageAlt: 'Laptop on travertine plinth showing a high-clarity landing page layout',
   },
   {
     number: '08',
@@ -175,6 +202,8 @@ export const SERVICES: ServiceItem[] = [
     category: 'Media & Production',
     description: 'Purposeful visual assets and digital media graphics built for modern content and streaming platforms.',
     briefOption: 'Social Media Content & Assets',
+    imageSrc: '/assets/visuals/service-digital-media.jpg',
+    imageAlt: 'Studio broadcast monitor and precision audio interface for digital media production',
   },
   {
     number: '09',
@@ -182,6 +211,8 @@ export const SERVICES: ServiceItem[] = [
     category: 'Decks & Storytelling',
     description: 'Clear pitch decks and structured presentation slides crafted to make complex ideas easy to follow.',
     briefOption: 'Presentation & Deck Design',
+    imageSrc: '/assets/visuals/service-digital-presentations.jpg',
+    imageAlt: 'Widescreen display presenting structured executive keynote data visuals',
   },
 ]
 
@@ -198,6 +229,8 @@ export const PROJECTS: ProjectItem[] = [
     displayUrl: 'tandtjuniorschool.com',
     logoSrc: '/assets/tandt-school-logo.png',
     logoAlt: 'T & T Junior School Crest Logo',
+    showcaseSrc: '/assets/visuals/tandt-web-showcase.jpg',
+    showcaseAlt: 'Laptop and mobile showcase of a modern academic school web platform',
     highlights: ['Information Architecture', 'Responsive Web Design', 'Mobile Accessibility'],
   },
 ]

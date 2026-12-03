@@ -5,8 +5,9 @@ import { ContactChannels } from '@/components/ContactChannels'
 import { FormStatusNotice, HoneypotField } from '@/components/FormStatusNotice'
 import { CheckIcon } from '@/components/Icons'
 import { PageShell } from '@/components/Layout'
+import { EditorialImage, Reveal } from '@/components/Motion'
 import { PageHeader } from '@/components/PageHeader'
-import { PROJECT_BRIEF_OPTIONS } from '@/data/portfolio'
+import { PROJECT_BRIEF_OPTIONS, SITE } from '@/data/portfolio'
 import { type SubmissionStatus, submitPortfolioForm } from '@/lib/formSubmission'
 
 const EXPECTATIONS = [
@@ -88,35 +89,63 @@ export function StartProjectPage() {
         intro="Share your goals, scope, timeline, and budget in UGX. I will review your brief and respond with a clear proposed direction or direct consultation."
         actionLabel="General contact page"
         actionTo="/contact"
+        imageSrc={SITE.visuals.studioCraft}
+        imageAlt="Studio laptop showing structured wireframes alongside brand specification cards"
+        imageTag="PROJECT BRIEF"
+        imageCaption="Scoped Direction & UGX Estimation"
       />
 
       <section className="bg-brand-canvas text-brand-navy">
         <div className="mx-auto max-w-[1440px] px-5 py-16 md:px-10 md:py-24 lg:px-16">
           <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-5">
-              <p className="eyebrow text-brand-action">Working Together</p>
-              <h2 className="font-display mt-5 text-3xl font-semibold tracking-[-0.04em] md:text-4xl">
-                Clear process from brief to launch.
-              </h2>
-
-              <ul className="mt-7 space-y-4 border-t border-brand-border pt-6">
-                {EXPECTATIONS.map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-sm font-medium text-brand-navy">
-                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center bg-brand-navy text-brand-accent">
-                      <CheckIcon />
-                    </span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <div className="mt-10">
-                <ContactChannels />
+              {/* Studio Process Visual Pair */}
+              <div className="mb-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
+                <EditorialImage
+                  src={SITE.visuals.collaborationBrief}
+                  alt="Architectural blueprint sheets and tablet for project discovery"
+                  indexTag="01 · DISCOVERY"
+                  caption="Scope, Goals & Blueprint"
+                  surface="light"
+                  parallax
+                  aspectClass="aspect-[16/9]"
+                />
+                <EditorialImage
+                  src={SITE.visuals.webUiux}
+                  alt="Modular UI/UX and web engineering deliverables on studio displays"
+                  indexTag="02 · EXECUTION"
+                  caption="Design, Systems & Delivery"
+                  surface="light"
+                  delay={90}
+                  aspectClass="aspect-[16/9]"
+                />
               </div>
+
+              <Reveal delay={60}>
+                <p className="eyebrow text-brand-action">Working Together</p>
+                <h2 className="font-display mt-5 text-3xl font-semibold tracking-[-0.04em] md:text-4xl">
+                  Clear process from brief to launch.
+                </h2>
+
+                <ul className="mt-7 space-y-4 border-t border-brand-border pt-6">
+                  {EXPECTATIONS.map((item) => (
+                    <li key={item} className="flex items-start gap-3 text-sm font-medium text-brand-navy">
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center bg-brand-navy text-brand-accent">
+                        <CheckIcon />
+                      </span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mt-10">
+                  <ContactChannels />
+                </div>
+              </Reveal>
             </div>
 
             <div className="lg:col-span-7">
-              <div className="border border-brand-border bg-white p-7 md:p-10">
+              <Reveal delay={100} className="border border-brand-border bg-white p-7 md:p-10">
                 <div className="border-b border-brand-border pb-6">
                   <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-action">
                     Scoped Intake
@@ -299,7 +328,7 @@ export function StartProjectPage() {
 
                   <FormStatusNotice status={status} />
                 </form>
-              </div>
+              </Reveal>
             </div>
           </div>
         </div>

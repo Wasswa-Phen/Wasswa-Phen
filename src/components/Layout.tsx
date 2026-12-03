@@ -2,6 +2,7 @@ import { type ReactNode, useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { ButtonLink } from '@/components/Button'
 import { Arrow, SocialIcon } from '@/components/Icons'
+import { ScrollProgressBar } from '@/components/Motion'
 import { ROUTES, SITE } from '@/data/portfolio'
 
 const PRIMARY_NAV = ROUTES.filter((route) => route.path !== '/start-project')
@@ -137,7 +138,7 @@ export function SiteHeader({ overlayHero = false }: { overlayHero?: boolean }) {
           role="dialog"
           aria-modal="true"
           aria-label="Mobile navigation"
-          className="fixed inset-0 z-50 flex h-[100dvh] flex-col bg-brand-navy text-white md:hidden"
+          className="mobile-drawer-enter fixed inset-0 z-50 flex h-[100dvh] flex-col bg-brand-navy text-white md:hidden"
         >
           <div className="hero-grid pointer-events-none absolute inset-0 opacity-20" aria-hidden="true" />
 
@@ -356,10 +357,15 @@ export function PageShell({
   children: ReactNode
   includeHeader?: boolean
 }) {
+  const { pathname } = useLocation()
+
   return (
     <div id="top" className="min-h-screen overflow-x-hidden bg-brand-canvas text-brand-navy">
+      <ScrollProgressBar />
       {includeHeader && <SiteHeader />}
-      <main>{children}</main>
+      <main key={pathname} className="route-stage">
+        {children}
+      </main>
       <SiteFooter />
       <BackToTopButton />
     </div>
